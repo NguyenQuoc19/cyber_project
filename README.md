@@ -46,6 +46,7 @@ food_app/
 ├── package.json
 ├── package-lock.json
 └── README.md
+```
 
 ## <span style="color:#f1c40f"> Setup Project</span>
 1. Chuẩn bị database:
