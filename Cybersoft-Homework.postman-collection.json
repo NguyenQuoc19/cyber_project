@@ -1,0 +1,1421 @@
+{
+	"info": {
+		"_postman_id": "cec81b79-ab36-4c39-a05a-64c20eeff605",
+		"name": "Cybersoft Homework",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "15408727"
+	},
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "Register",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"data\": {\n        \"email\": \"text1@ex.co\",\n        \"password\": \"test@123\",\n        \"full_name\": \"test name\"\n    }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{backend}}/{{api_ver}}/auth/register",
+							"host": [
+								"{{backend}}"
+							],
+							"path": [
+								"{{api_ver}}",
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const jsonData = JSON.parse(responseBody);",
+									"pm.collectionVariables.set(\"access-token\", jsonData.data.access_token);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"data\": {\n        \"email\": \"text1@ex.co\",\n        \"password\": \"test@123\"\n    }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{backend}}/{{api_ver}}/auth/login",
+							"host": [
+								"{{backend}}"
+							],
+							"path": [
+								"{{api_ver}}",
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "User Info",
+			"item": [
+				{
+					"name": "Like",
+					"item": [
+						{
+							"name": "Liked",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{backend}}/{{api_ver}}/me/like?page=1&pageSize=10",
+									"host": [
+										"{{backend}}"
+									],
+									"path": [
+										"{{api_ver}}",
+										"me",
+										"like"
+									],
+									"query": [
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "pageSize",
+											"value": "10"
+										},
+										{
+											"key": "filters",
+											"value": "{\"res_id\": 10}",
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Like Status",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{backend}}/{{api_ver}}/restaurant/10/like",
+									"host": [
+										"{{backend}}"
+									],
+									"path": [
+										"{{api_ver}}",
+										"restaurant",
+										"10",
+										"like"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Like Res",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"url": {
+									"raw": "{{backend}}/{{api_ver}}/restaurant/10/like",
+									"host": [
+										"{{backend}}"
+									],
+									"path": [
+										"{{api_ver}}",
+										"restaurant",
+										"10",
+										"like"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Unlike Res",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{backend}}/{{api_ver}}/restaurant/10/like",
+									"host": [
+										"{{backend}}"
+									],
+									"path": [
+										"{{api_ver}}",
+										"restaurant",
+										"10",
+										"like"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Rate",
+					"item": [
+						{
+							"name": "Ratings",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{backend}}/{{api_ver}}/me/ratings?page=1&pageSize=10",
+									"host": [
+										"{{backend}}"
+									],
+									"path": [
+										"{{api_ver}}",
+										"me",
+										"ratings"
+									],
+									"query": [
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "pageSize",
+											"value": "10"
+										},
+										{
+											"key": "filters",
+											"value": "{\"res_id\": 10}",
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Rated Info",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{access-token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{backend}}/{{api_ver}}/restaurant/7/my-rating",
+									"host": [
+										"{{backend}}"
+									],
+									"path": [
+										"{{api_ver}}",
+										"restaurant",
+										"7",
+										"my-rating"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Create Rate",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"data\": {\n        \"amount\": 4\n    }\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{backend}}/{{api_ver}}/restaurant/7/my-rating",
+									"host": [
+										"{{backend}}"
+									],
+									"path": [
+										"{{api_ver}}",
+										"restaurant",
+										"7",
+										"my-rating"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Edit Rate",
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"data\": {\n        \"amount\": 2\n    }\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{backend}}/{{api_ver}}/restaurant/2/my-rating",
+									"host": [
+										"{{backend}}"
+									],
+									"path": [
+										"{{api_ver}}",
+										"restaurant",
+										"2",
+										"my-rating"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Soft Delete",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{backend}}/{{api_ver}}/restaurant/2/my-rating",
+									"host": [
+										"{{backend}}"
+									],
+									"path": [
+										"{{api_ver}}",
+										"restaurant",
+										"2",
+										"my-rating"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Order",
+					"item": [
+						{
+							"name": "List Orders",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{backend}}/{{api_ver}}/me/orders?page=1&pageSize=10&filters={\"user_id\": \"ORD-20251226-5SH9R5\"}",
+									"host": [
+										"{{backend}}"
+									],
+									"path": [
+										"{{api_ver}}",
+										"me",
+										"orders"
+									],
+									"query": [
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "pageSize",
+											"value": "10"
+										},
+										{
+											"key": "filters",
+											"value": "{\"user_id\": \"ORD-20251226-5SH9R5\"}"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Order",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{backend}}/{{api_ver}}/me/order/ORD-20251226-WAAKCI?page=1&pageSize=20&filters={\"code\": \"ORD-20251226-WAAKCI\"}",
+									"host": [
+										"{{backend}}"
+									],
+									"path": [
+										"{{api_ver}}",
+										"me",
+										"order",
+										"ORD-20251226-WAAKCI"
+									],
+									"query": [
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "pageSize",
+											"value": "20"
+										},
+										{
+											"key": "filters",
+											"value": "{\"code\": \"ORD-20251226-WAAKCI\"}"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Order",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"data\": {\n        \"food_ids\": [\n            1,\n            2,\n            3\n        ]\n    }\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{backend}}/{{api_ver}}/me/order",
+									"host": [
+										"{{backend}}"
+									],
+									"path": [
+										"{{api_ver}}",
+										"me",
+										"order"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Get info",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"test@ex.co\",\n    \"password\": \"test@123\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{backend}}/{{api_ver}}/me",
+							"host": [
+								"{{backend}}"
+							],
+							"path": [
+								"{{api_ver}}",
+								"me"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"auth": {
+				"type": "bearer",
+				"bearer": [
+					{
+						"key": "token",
+						"value": "{{access-token}}",
+						"type": "string"
+					}
+				]
+			},
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {},
+						"exec": [
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {},
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "Food",
+			"item": [
+				{
+					"name": "CURD",
+					"item": [
+						{
+							"name": "List",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{backend}}/{{api_ver}}/food?page=1&pageSize=5&filters={}",
+									"host": [
+										"{{backend}}"
+									],
+									"path": [
+										"{{api_ver}}",
+										"food"
+									],
+									"query": [
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "pageSize",
+											"value": "5"
+										},
+										{
+											"key": "filters",
+											"value": "{}"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{backend}}/{{api_ver}}/food/11",
+									"host": [
+										"{{backend}}"
+									],
+									"path": [
+										"{{api_ver}}",
+										"food",
+										"11"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Create",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"data\": {\n        \"name\": \"Burger test 2\",\n        \"desc\": \"Delicious beef burger tes 2\",\n        \"image\": \"burger.jpg\",\n        \"price\": 5.99,\n        \"type_id\": 2\n    }\n}\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{backend}}/{{api_ver}}/food",
+									"host": [
+										"{{backend}}"
+									],
+									"path": [
+										"{{api_ver}}",
+										"food"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update",
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"data\": {\n        \"id\": 11,\n        \"name\": \"Burger test 12\",\n        \"desc\": \"Delicious beef burger tes\",\n        \"image\": \"burger.jpg\",\n        \"price\": \"5.99\",\n        \"type_id\": 1\n    }\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{backend}}/{{api_ver}}/food/11",
+									"host": [
+										"{{backend}}"
+									],
+									"path": [
+										"{{api_ver}}",
+										"food",
+										"11"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Soft Delete",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{backend}}/{{api_ver}}/food/11",
+									"host": [
+										"{{backend}}"
+									],
+									"path": [
+										"{{api_ver}}",
+										"food",
+										"11"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Restore Soft Delete",
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"url": {
+									"raw": "{{backend}}/{{api_ver}}/food/11/restore",
+									"host": [
+										"{{backend}}"
+									],
+									"path": [
+										"{{api_ver}}",
+										"food",
+										"11",
+										"restore"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Delete",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{backend}}/{{api_ver}}/food/12/delete",
+									"host": [
+										"{{backend}}"
+									],
+									"path": [
+										"{{api_ver}}",
+										"food",
+										"12",
+										"delete"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "User",
+			"item": [
+				{
+					"name": "CURD",
+					"item": [
+						{
+							"name": "List",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{backend}}/{{api_ver}}/user?page=1&pageSize=20&filters={}",
+									"host": [
+										"{{backend}}"
+									],
+									"path": [
+										"{{api_ver}}",
+										"user"
+									],
+									"query": [
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "pageSize",
+											"value": "20"
+										},
+										{
+											"key": "filters",
+											"value": "{}"
+										},
+										{
+											"key": "",
+											"value": null,
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{backend}}/{{api_ver}}/user/b51d487f-d9b0-11f0-9a0c-f6f2841fa697\"",
+									"host": [
+										"{{backend}}"
+									],
+									"path": [
+										"{{api_ver}}",
+										"user",
+										"b51d487f-d9b0-11f0-9a0c-f6f2841fa697\""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Create",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"data\": {\n        \"email\": \"nguyenvano@example.com\",\n        \"password\": \"password123\",\n        \"full_name\": \"Nguyen Van O\"\n    }\n}\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{backend}}/{{api_ver}}/user",
+									"host": [
+										"{{backend}}"
+									],
+									"path": [
+										"{{api_ver}}",
+										"user"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update",
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"data\": {\n        \"id\": \"b51d487f-d9b0-11f0-9a0c-f6f2841fa697\",\n        \"email\": \"nguyenvano@example.com\",\n        \"full_name\": \"nguyen van O\"\n    }\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{backend}}/{{api_ver}}/user/b51d487f-d9b0-11f0-9a0c-f6f2841fa697",
+									"host": [
+										"{{backend}}"
+									],
+									"path": [
+										"{{api_ver}}",
+										"user",
+										"b51d487f-d9b0-11f0-9a0c-f6f2841fa697"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Soft Delete",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{backend}}/{{api_ver}}/user/b51d487f-d9b0-11f0-9a0c-f6f2841fa697",
+									"host": [
+										"{{backend}}"
+									],
+									"path": [
+										"{{api_ver}}",
+										"user",
+										"b51d487f-d9b0-11f0-9a0c-f6f2841fa697"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Restore Soft Delete",
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"url": {
+									"raw": "{{backend}}/{{api_ver}}/user/b51d487f-d9b0-11f0-9a0c-f6f2841fa697/restore",
+									"host": [
+										"{{backend}}"
+									],
+									"path": [
+										"{{api_ver}}",
+										"user",
+										"b51d487f-d9b0-11f0-9a0c-f6f2841fa697",
+										"restore"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Delete",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{backend}}/{{api_ver}}/user/b51d487f-d9b0-11f0-9a0c-f6f2841fa697/delete",
+									"host": [
+										"{{backend}}"
+									],
+									"path": [
+										"{{api_ver}}",
+										"user",
+										"b51d487f-d9b0-11f0-9a0c-f6f2841fa697",
+										"delete"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			],
+			"auth": {
+				"type": "noauth"
+			},
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {},
+						"exec": [
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {},
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "Restaurant",
+			"item": [
+				{
+					"name": "CURD",
+					"item": [
+						{
+							"name": "List",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{backend}}/{{api_ver}}/restaurant?page=1&pageSize=20&filters={}",
+									"host": [
+										"{{backend}}"
+									],
+									"path": [
+										"{{api_ver}}",
+										"restaurant"
+									],
+									"query": [
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "pageSize",
+											"value": "20"
+										},
+										{
+											"key": "filters",
+											"value": "{}"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{backend}}/{{api_ver}}/restaurant/1",
+									"host": [
+										"{{backend}}"
+									],
+									"path": [
+										"{{api_ver}}",
+										"restaurant",
+										"1"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Create",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"data\": {\n        \"name\": \"Urban Street Food\",\n        \"desc\": \"Casual restaurant serving a variety of modern street food dishes.\",\n        \"image\": \"urban_street_food.jpg\"\n    }\n}\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{backend}}/{{api_ver}}/restaurant",
+									"host": [
+										"{{backend}}"
+									],
+									"path": [
+										"{{api_ver}}",
+										"restaurant"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update",
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"data\": {\n        \"id\": 1,\n        \"name\": \"The Gourmet Kitchen\",\n        \"desc\": \"Fine dining restaurant offering exquisite dishes.\",\n        \"image\": \"gourmet_kitchen.jpg\"\n    }\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{backend}}/{{api_ver}}/restaurant/1",
+									"host": [
+										"{{backend}}"
+									],
+									"path": [
+										"{{api_ver}}",
+										"restaurant",
+										"1"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Soft Delete",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{backend}}/{{api_ver}}/restaurant/1",
+									"host": [
+										"{{backend}}"
+									],
+									"path": [
+										"{{api_ver}}",
+										"restaurant",
+										"1"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Restore Soft Delete",
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"url": {
+									"raw": "{{backend}}/{{api_ver}}/restaurant/1/restore",
+									"host": [
+										"{{backend}}"
+									],
+									"path": [
+										"{{api_ver}}",
+										"restaurant",
+										"1",
+										"restore"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Delete",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{backend}}/{{api_ver}}/restaurant/12/delete",
+									"host": [
+										"{{backend}}"
+									],
+									"path": [
+										"{{api_ver}}",
+										"restaurant",
+										"12",
+										"delete"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "List Like",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"// Parse response safely",
+									"let jsonData;",
+									"let accessToken = '';",
+									"let refreshToken = '';",
+									"",
+									"try {",
+									"    jsonData = pm.response.json();",
+									"    accessToken = jsonData?.data?.access_token || '';",
+									"    refreshToken = jsonData?.data?.refresh_token || '';",
+									"    ",
+									"    // Set collection variable for access token (preserving original functionality)",
+									"    if (accessToken) {",
+									"        pm.collectionVariables.set(\"access-token\", accessToken);",
+									"    }",
+									"} catch (e) {",
+									"    console.error(\"Failed to parse JSON response:\", e);",
+									"}",
+									"",
+									"// Visualization template",
+									"var template = `",
+									"<style>",
+									"    .container { font-family: Arial, sans-serif; padding: 20px; max-width: 800px; }",
+									"    .token-section { margin-bottom: 20px; padding: 15px; border: 1px solid #ddd; border-radius: 8px; background: #f9f9f9; }",
+									"    .token-label { font-weight: bold; color: #333; margin-bottom: 8px; }",
+									"    .token-value { ",
+									"        word-break: break-all; ",
+									"        background: #fff; ",
+									"        padding: 10px; ",
+									"        border: 1px solid #ccc; ",
+									"        border-radius: 4px; ",
+									"        font-family: monospace; ",
+									"        font-size: 12px;",
+									"        max-height: 80px;",
+									"        overflow-y: auto;",
+									"    }",
+									"    .copy-btn { ",
+									"        margin-top: 10px; ",
+									"        padding: 8px 16px; ",
+									"        background: #ff6c37; ",
+									"        color: white; ",
+									"        border: none; ",
+									"        border-radius: 4px; ",
+									"        cursor: pointer; ",
+									"    }",
+									"    .copy-btn:hover { background: #e55a2b; }",
+									"    .error-msg { color: #d9534f; font-style: italic; }",
+									"    .chart-container { margin-top: 20px; padding: 15px; border: 1px solid #ddd; border-radius: 8px; }",
+									"</style>",
+									"",
+									"<div class=\"container\">",
+									"    <h2>Token Response</h2>",
+									"    ",
+									"    {{#if hasTokens}}",
+									"    <div class=\"token-section\">",
+									"        <div class=\"token-label\">Access Token</div>",
+									"        <div class=\"token-value\" id=\"access-token\">{{accessToken}}</div>",
+									"        <button class=\"copy-btn\" onclick=\"copyToClipboard('access-token')\">Copy Access Token</button>",
+									"    </div>",
+									"    ",
+									"    <div class=\"token-section\">",
+									"        <div class=\"token-label\">Refresh Token</div>",
+									"        <div class=\"token-value\" id=\"refresh-token\">{{refreshToken}}</div>",
+									"        <button class=\"copy-btn\" onclick=\"copyToClipboard('refresh-token')\">Copy Refresh Token</button>",
+									"    </div>",
+									"    ",
+									"    <div class=\"chart-container\">",
+									"        <canvas id=\"tokenChart\" height=\"100\"></canvas>",
+									"    </div>",
+									"    {{else}}",
+									"    <div class=\"error-msg\">No tokens found in response. Please check if the response contains valid JSON with data.access_token and data.refresh_token fields.</div>",
+									"    {{/if}}",
+									"</div>",
+									"",
+									"<script src=\"https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.5.0/Chart.min.js\"></script>",
+									"<script>",
+									"    function copyToClipboard(elementId) {",
+									"        var text = document.getElementById(elementId).innerText;",
+									"        navigator.clipboard.writeText(text).then(function() {",
+									"            alert('Copied to clipboard!');",
+									"        }).catch(function(err) {",
+									"            console.error('Failed to copy:', err);",
+									"        });",
+									"    }",
+									"    ",
+									"    pm.getData(function (err, value) {",
+									"        if (value.hasTokens) {",
+									"            var ctx = document.getElementById(\"tokenChart\").getContext(\"2d\");",
+									"            new Chart(ctx, {",
+									"                type: \"bar\",",
+									"                data: {",
+									"                    labels: [\"Access Token\", \"Refresh Token\"],",
+									"                    datasets: [{",
+									"                        label: \"Token Length (characters)\",",
+									"                        data: [value.accessTokenLength, value.refreshTokenLength],",
+									"                        backgroundColor: [\"#ff6c37\", \"#4a90d9\"],",
+									"                        borderColor: [\"#e55a2b\", \"#3a7bc8\"],",
+									"                        borderWidth: 1",
+									"                    }]",
+									"                },",
+									"                options: {",
+									"                    legend: { display: false },",
+									"                    title: {",
+									"                        display: true,",
+									"                        text: \"Token Length Comparison\"",
+									"                    },",
+									"                    scales: {",
+									"                        yAxes: [{",
+									"                            ticks: { beginAtZero: true },",
+									"                            scaleLabel: {",
+									"                                display: true,",
+									"                                labelString: \"Characters\"",
+									"                            }",
+									"                        }]",
+									"                    }",
+									"                }",
+									"            });",
+									"        }",
+									"    });",
+									"</script>",
+									"`;",
+									"",
+									"// Construct visualizer payload",
+									"function constructVisualizerPayload() {",
+									"    return {",
+									"        hasTokens: !!(accessToken || refreshToken),",
+									"        accessToken: accessToken || 'N/A',",
+									"        refreshToken: refreshToken || 'N/A',",
+									"        accessTokenLength: accessToken.length,",
+									"        refreshTokenLength: refreshToken.length",
+									"    };",
+									"}",
+									"",
+									"pm.visualizer.set(template, constructVisualizerPayload());"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{backend}}/{{api_ver}}/restaurant/5/likes?page=1&pageSize=20",
+							"host": [
+								"{{backend}}"
+							],
+							"path": [
+								"{{api_ver}}",
+								"restaurant",
+								"5",
+								"likes"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "pageSize",
+									"value": "20"
+								},
+								{
+									"key": "filters",
+									"value": "{\"user_id\": \"4a9e1d84-9c4c-4e8a-8c3b-7f6d5e2a1b0c\"}",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List Rate",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{backend}}/{{api_ver}}/restaurant/2/rates?page=1&pageSize=20&filters={\"user_id\": \"4a9e1d84-9c4c-4e8a-8c3b-7f6d5e2a1b0c\"}",
+							"host": [
+								"{{backend}}"
+							],
+							"path": [
+								"{{api_ver}}",
+								"restaurant",
+								"2",
+								"rates"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "pageSize",
+									"value": "20"
+								},
+								{
+									"key": "filters",
+									"value": "{\"user_id\": \"4a9e1d84-9c4c-4e8a-8c3b-7f6d5e2a1b0c\"}"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"auth": {
+				"type": "bearer",
+				"bearer": [
+					{
+						"key": "token",
+						"value": "{{access-token}}",
+						"type": "string"
+					}
+				]
+			},
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {},
+						"exec": [
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {},
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "Index",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{backend}}/{{api_ver}}",
+					"host": [
+						"{{backend}}"
+					],
+					"path": [
+						"{{api_ver}}"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					"// Postman sandbox đã có CryptoJS",
+					"const secretKey = pm.collectionVariables.get(\"secretKey\");",
+					"",
+					"// Tạo timestamp (ms)",
+					"const timestamp = Date.now();",
+					"pm.collectionVariables.set(\"timestamp\", timestamp);",
+					"",
+					"const rawItem = {",
+					"    timestamp: timestamp,",
+					"    secretKey: secretKey,",
+					"}",
+					"// Chuỗi cần ký",
+					"const rawString = JSON.stringify(rawItem);",
+					"",
+					"// Tạo chữ ký HMAC SHA256",
+					"const sign = CryptoJS.HmacSHA256(rawString, secretKey).toString(CryptoJS.enc.Hex);",
+					"pm.collectionVariables.set(\"signature\", sign);"
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "api_ver",
+			"value": ""
+		},
+		{
+			"key": "backend",
+			"value": ""
+		},
+		{
+			"key": "timestamp",
+			"value": ""
+		},
+		{
+			"key": "signature",
+			"value": ""
+		},
+		{
+			"key": "secretKey",
+			"value": ""
+		},
+		{
+			"key": "access-token",
+			"value": ""
+		},
+		{
+			"key": "refresh-token",
+			"value": ""
+		},
+		{
+			"key": "access-email",
+			"value": ""
+		},
+		{
+			"key": "x-client-id",
+			"value": ""
+		},
+		{
+			"key": "verify-token",
+			"value": ""
+		},
+		{
+			"key": "reset-token",
+			"value": ""
+		},
+		{
+			"key": "forgot-email",
+			"value": ""
+		}
+	]
+}

@@ -1,0 +1,14 @@
+{
+    "compilerOptions": {
+        "baseUrl": ".",
+        "paths": {
+            "#src/*": [
+                "./src/*.js",
+                "./src/*/index.js"
+            ]
+        }
+    },
+    "exclude": [
+        "node_modules"
+    ]
+}
